@@ -1,11 +1,11 @@
 # frugen-macos
 
-Скрипт автоматической сборки и патч совместимости для компиляции [IPMITool/frugen](https://codeberg.org) на macOS (Apple Silicon и Intel).
+Скрипт автоматической сборки и патч совместимости для компиляции [IPMITool/frugen](https://codeberg.org/IPMITool/frugen) на macOS (Apple Silicon и Intel).
 
 ## Быстрая установка в одну команду
 
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://githubusercontent.compp15ht/frugen-macos/main/install_frugen.sh | bash
 ```
 
 *(Если `~/.local/bin` ещё не добавлен в `PATH`, выполните: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`)*
