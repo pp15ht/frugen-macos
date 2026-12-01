@@ -1,0 +1,105 @@
+diff --git a/frugen.c b/frugen.c
+index a24a8bd..ee8d0ab 100644
+--- a/frugen.c
++++ b/frugen.c
+@@ -13,7 +13,9 @@
+ 
+ #define COPYRIGHT_YEARS "2016-2025"
+ 
++#ifndef __APPLE__
+ #define _GNU_SOURCE
++#endif
+ #include <getopt.h>
+ 
+ #include <assert.h>
+@@ -494,7 +496,7 @@ const frugen_name_t frugen_mr_type_names[FRU_MR_TYPE_COUNT] = {
+ static
+ void fhexstrdump(FILE * fp, const char * prefix, const char * s)
+ {
+-	const size_t perline = 16;
++	enum { perline = 16 };
+ 	size_t i = 0; // Position into string
+ 	size_t totalcount = 0; // Hex octet count
+ 
+@@ -516,7 +518,7 @@ void fhexstrdump(FILE * fp, const char * prefix, const char * s)
+ 			if (i % 2 == 1) {
+ 				c = fru_hex2byte(&s[i - 1]);
+ 				printable[count] = isprint(c) ? (uint8_t)(c & 0xff) : 0xFE;
+-				fprintf(fp, " %02hhX", c);
++				fprintf(fp, " %02hX", c);
+ 				count++;
+ 			}
+ 		}
+diff --git a/lib/fru-private.h b/lib/fru-private.h
+index 2fea298..98c3ba2 100644
+--- a/lib/fru-private.h
++++ b/lib/fru-private.h
+@@ -32,8 +32,12 @@
+ 
+ #else
+ 
++#ifdef __APPLE__
++#include <machine/endian.h>
++#else
+ #define _BSD_SOURCE
+ #include <endian.h>
++#endif
+ 
+ #endif
+ 
+diff --git a/lib/fru_common.c b/lib/fru_common.c
+index 7dd5896..67bcf42 100644
+--- a/lib/fru_common.c
++++ b/lib/fru_common.c
+@@ -11,8 +11,12 @@
+  *  SPDX-License-Identifier: GPL-2.0-or-later OR Apache-2.0
+  */
+ 
++#ifdef __APPLE__
++#include <machine/endian.h>
++#else
+ #define _DEFAULT_SOURCE // For le16toh() and hto16le()
+ #include <endian.h>
++#endif
+ 
+ #include <errno.h>
+ #include <stddef.h>
+diff --git a/lib/fru_load.c b/lib/fru_load.c
+index f22358c..bf358c4 100644
+--- a/lib/fru_load.c
++++ b/lib/fru_load.c
+@@ -7,12 +7,18 @@
+  *  SPDX-License-Identifier: GPL-2.0-or-later OR Apache-2.0
+  */
+ 
++#ifndef __APPLE__
+ #define _DEFAULT_SOURCE
++#endif
+ 
+ #include <assert.h>
+ #include <ctype.h>
+ #include <errno.h>
++#ifdef __APPLE__
++#include <machine/endian.h>
++#else
+ #include <endian.h>
++#endif
+ #include <fcntl.h>
+ #include <stddef.h>
+ #include <stdint.h>
+diff --git a/lib/fru_save.c b/lib/fru_save.c
+index 13468c0..e054dd9 100644
+--- a/lib/fru_save.c
++++ b/lib/fru_save.c
+@@ -8,7 +8,11 @@
+  */
+ #include <assert.h>
+ #include <ctype.h>
++#ifdef __APPLE__
++#include <machine/endian.h>
++#else
+ #include <endian.h>
++#endif
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <stddef.h>
