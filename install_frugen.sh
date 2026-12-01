@@ -6,7 +6,7 @@ brew install cmake pkg-config json-c
 
 # 2. Загрузка патча для macOS (если отсутствует локально)
 if [ ! -f "$HOME/frugen-macos.patch" ]; then
-  curl -fsSL https://githubusercontent.compp15ht/frugen-macos/main/frugen-macos.patch -o "$HOME/frugen-macos.patch"
+  curl -fsSL https://raw.githubusercontent.com/pp15ht/frugen-macos/main//frugen-macos/main/frugen-macos.patch -o "$HOME/frugen-macos.patch"
 fi
 
 # 3. Клонирование актуального репозитория (Codeberg)

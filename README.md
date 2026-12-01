@@ -5,7 +5,7 @@
 ## Быстрая установка в одну команду
 
 ```bash
-curl -fsSL https://githubusercontent.compp15ht/frugen-macos/main/install_frugen.sh | bash
+curl -fsSL https://raw.githubusercontent.com/pp15ht/frugen-macos/main//frugen-macos/main/install_frugen.sh | bash
 ```
 
 *(Если `~/.local/bin` ещё не добавлен в `PATH`, выполните: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`)*
